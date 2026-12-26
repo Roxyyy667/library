@@ -27,6 +27,10 @@ class QStackedWidget;
 class QTableWidget;
 class QLabel;
 class QWidget;
+
+namespace Library::Team4 {
+class TrendChart;
+}
 // 主窗口只负责界面展示、用户输入校验和业务流程编排。
 // 领域数据由 domain.h 定义，数据库操作由 LibraryDatabase 完成。
 class MainWindow : public QMainWindow
@@ -57,6 +61,9 @@ private:
     QWidget *readersPage(); QWidget *workersPage();
     QWidget *dashboardPage();
     void showPage(int index);
+    void navigateToPage(int pageIndex);
+    void setPageVisible(int pageIndex, bool visible);
+    void updateGroupVisibility();
     void error(const QString &message);
     void audit(const QString &action, const QString &detail = {});
     Reader *selectedReader(); Library::Worker *selectedWorker();
@@ -69,10 +76,17 @@ private:
     QLabel *dashboardValues[4] = {nullptr, nullptr, nullptr, nullptr};
     QLabel *dashboardCaptions[4] = {nullptr, nullptr, nullptr, nullptr};
     QListWidget *dashboardLatest = nullptr;
+    QLabel *dashboardCategoryEmpty = nullptr;
+    QLabel *dashboardLatestEmpty = nullptr;
     QListWidget *dashboardCategories = nullptr;
     QToolButton *profileButton = nullptr;
+    QToolButton *notificationButton = nullptr;
+    Library::Team4::TrendChart *dashboardTrend = nullptr;
+    bool sidebarCollapsed = false;
     QTableWidget *readerTable = nullptr;
     QTableWidget *workerTable = nullptr;
+    QLabel *readerEmptyHint = nullptr;
+    QLabel *workerEmptyHint = nullptr;
     Library::Team1::BooksPage *catalogPage = nullptr;
     Library::Team1::BookDetailPage *detailPage = nullptr;
     Library::Team1::BookPage *bookManagementPage = nullptr;
